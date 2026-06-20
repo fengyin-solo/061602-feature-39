@@ -107,6 +107,10 @@ const displayBirds = computed(() => {
           :style="{ left: `${x}%`, top: `${y}%` }"
           @click="emit('selectBird', bird.id)"
         >
+          <div
+            v-if="bird.starred && !bird.isDead"
+            class="absolute -inset-3 rounded-full bg-amber-400/20 animate-pulse pointer-events-none"
+          />
           <BirdSprite
             :stage="bird.stage"
             :is-dead="bird.isDead"
@@ -117,6 +121,10 @@ const displayBirds = computed(() => {
             :just-fed="bird.justFed"
             :personality="bird.personality"
           />
+          <div
+            v-if="bird.starred && !bird.isDead"
+            class="absolute -top-3 -right-2 text-sm animate-bounce-slow pointer-events-none"
+          >⭐</div>
           <div
             v-if="selectedBirdId === bird.id && !bird.isDead"
             class="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap

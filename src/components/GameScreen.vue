@@ -7,13 +7,14 @@ import NestScene from './NestScene.vue'
 import WeatherOverlay from './WeatherOverlay.vue'
 import BirdCard from './BirdCard.vue'
 import EventModal from './EventModal.vue'
-import { WEATHER_COLORS } from '@/utils/constants'
+import { WEATHER_COLORS, BIRD_FILTER_OPTIONS } from '@/utils/constants'
 
 const router = useRouter()
 const {
   state, allAdults, aliveCount,
   collectBerry, feedBird, calmBird, buryBird,
   releaseBirds, keepAndBreed, returnToStart, tryLoadGame,
+  toggleStar, setBirdFilter, filteredBirds,
 } = useGameState()
 
 onMounted(() => {
@@ -62,9 +63,25 @@ const handleCollect = (id: string) => {
           <div class="font-display text-lg text-amber-300 flex items-center gap-2 px-1">
             <span>🐦</span> 小鸟档案
           </div>
+          <div class="flex flex-wrap gap-1.5 px-1">
+            <button
+              v-for="opt in BIRD_FILTER_OPTIONS"
+              :key="opt.key"
+              :class="[
+                'px-2 py-1 rounded-lg text-[11px] font-medium transition-all flex items-center gap-1',
+                state.birdFilter === opt.key
+                  ? 'bg-amber-400/30 text-amber-200 ring-1 ring-amber-400/50'
+                  : 'bg-white/8 text-white/60 hover:bg-white/15 hover:text-white/80',
+              ]"
+              @click="setBirdFilter(opt.key)"
+            >
+              <span>{{ opt.icon }}</span>
+              <span>{{ opt.label }}</span>
+            </button>
+          </div>
           <div class="flex flex-col gap-3 pb-4">
             <BirdCard
-              v-for="bird in state.birds"
+              v-for="bird in filteredBirds"
               :key="bird.id"
               :bird="bird"
               :selected="state.selectedBirdId === bird.id"
@@ -73,6 +90,7 @@ const handleCollect = (id: string) => {
               @feed="((amt: number) => feedBird(bird.id, amt))"
               @calm="calmBird(bird.id)"
               @bury="buryBird(bird.id)"
+              @toggle-star="toggleStar(bird.id)"
             />
           </div>
         </div>

@@ -1,5 +1,5 @@
 import { reactive, computed, watch } from 'vue'
-import type { GameState, Bird, Berry, GrowthStage, Personality, BerryType, Weather, GameScore } from '@/types/game'
+import type { GameState, Bird, Berry, GrowthStage, Personality, BerryType, Weather, GameScore, BirdFilter } from '@/types/game'
 import {
   ATTR_MIN, ATTR_MAX, DEATH_THRESHOLD,
   STAGE_DURATION, FOOD_NEED_MULTIPLIER,
@@ -26,6 +26,7 @@ const createInitialState = (): GameState => ({
   breedingCount: 0,
   maxBreedingRounds: MAX_BREEDING_ROUNDS,
   eventLog: [],
+  birdFilter: 'all',
 })
 
 const state = reactive<GameState>(createInitialState())
@@ -74,6 +75,7 @@ const createEgg = (index: number): Bird => {
     isAway: false,
     isSick: false,
     isDead: false,
+    starred: false,
     feedingCount: 0,
     lastFedAt: 0,
   }
@@ -359,6 +361,31 @@ const calmBird = (birdId: string): boolean => {
   return true
 }
 
+const toggleStar = (birdId: string) => {
+  const bird = state.birds.find(b => b.id === birdId)
+  if (!bird) return
+  bird.starred = !bird.starred
+}
+
+const setBirdFilter = (filter: BirdFilter) => {
+  state.birdFilter = filter
+}
+
+const filteredBirds = computed(() => {
+  const filter = state.birdFilter
+  if (filter === 'all') return state.birds
+  return state.birds.filter(b => {
+    switch (filter) {
+      case 'starred': return b.starred
+      case 'sick': return b.isSick && !b.isDead
+      case 'away': return b.isAway && !b.isDead
+      case 'hungry': return b.hunger < 40 && !b.isDead && b.stage !== 'egg'
+      case 'dead': return b.isDead
+      default: return true
+    }
+  })
+})
+
 const allAdults = computed(() => {
   const alive = state.birds.filter(b => !b.isDead)
   return alive.length > 0 && alive.every(b => b.stage === 'adult')
@@ -506,5 +533,8 @@ export function useGameState() {
     tryLoadGame,
     allAdults,
     aliveCount,
+    toggleStar,
+    setBirdFilter,
+    filteredBirds,
   }
 }

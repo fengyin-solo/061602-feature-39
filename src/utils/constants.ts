@@ -1,4 +1,4 @@
-import type { Weather, WeatherEffect, BerryType, GrowthStage, Personality } from '@/types/game'
+import type { Weather, WeatherEffect, BerryType, GrowthStage, Personality, BirdFilter } from '@/types/game'
 
 export const ATTR_MIN = 0
 export const ATTR_MAX = 100
@@ -109,4 +109,13 @@ export const BIRD_NAMES = [
   '毛毛', '豆豆', '啾啾', '喳喳', '花花', '点点', '果果', '泡泡',
   '糖糖', '圆圆', '小米', '小麦', '云朵', '星星', '月亮', '太阳',
   '小橘', '小蓝', '小绿', '小红', '阿黄', '阿白', '阿黑', '阿灰',
+]
+
+export const BIRD_FILTER_OPTIONS: { key: BirdFilter; label: string; icon: string }[] = [
+  { key: 'all', label: '全部', icon: '📋' },
+  { key: 'starred', label: '重点', icon: '⭐' },
+  { key: 'sick', label: '生病', icon: '🤒' },
+  { key: 'away', label: '离巢', icon: '💨' },
+  { key: 'hungry', label: '饥饿', icon: '🍒' },
+  { key: 'dead', label: '离世', icon: '💀' },
 ]

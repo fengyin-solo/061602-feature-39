@@ -4,6 +4,8 @@ export type Weather = 'sunny' | 'rainy' | 'snowy' | 'stormy'
 
 export type Personality = 'bold' | 'shy' | 'gentle' | 'curious' | 'stubborn'
 
+export type BirdFilter = 'all' | 'starred' | 'sick' | 'away' | 'hungry' | 'dead'
+
 export type BerryType = 'red' | 'blue' | 'golden'
 
 export type GamePhase = 'start' | 'playing' | 'breeding' | 'ended'
@@ -22,6 +24,7 @@ export interface Bird {
   isAway: boolean
   isSick: boolean
   isDead: boolean
+  starred: boolean
   feedingCount: number
   lastFedAt: number
   awayUntil?: number
@@ -56,6 +59,7 @@ export interface GameState {
   eventLog: { id: string; message: string; type: string; timestamp: number }[]
   score?: GameScore
   selectedBirdId?: string
+  birdFilter: BirdFilter
 }
 
 export interface GameScore {

@@ -16,6 +16,7 @@ const emit = defineEmits<{
   (e: 'feed', amount: number): void
   (e: 'calm'): void
   (e: 'bury'): void
+  (e: 'toggleStar'): void
 }>()
 
 const canInteract = computed(() => {
@@ -40,6 +41,7 @@ const hatchProgress = computed(() => {
         ? 'glass ring-2 ring-yellow-400/80 scale-[1.02] card-shadow'
         : 'bg-white/8 hover:bg-white/15 border border-white/10',
       bird.isDead ? 'opacity-70 bg-red-900/20' : '',
+      bird.starred && !bird.isDead ? 'ring-1 ring-amber-400/40 bg-amber-900/10' : '',
     ]"
     @click="emit('select')"
   >
@@ -56,7 +58,16 @@ const hatchProgress = computed(() => {
           :personality="bird.personality"
         />
         <div class="flex flex-col items-center">
-          <div class="font-display text-lg text-white font-bold">{{ bird.name }}</div>
+          <div class="font-display text-lg text-white font-bold flex items-center gap-1">
+            {{ bird.name }}
+            <button
+              class="text-sm transition-transform active:scale-90 hover:scale-125"
+              :class="bird.starred ? 'text-amber-400' : 'text-white/30 hover:text-amber-300/60'"
+              @click.stop="emit('toggleStar')"
+            >
+              {{ bird.starred ? '⭐' : '☆' }}
+            </button>
+          </div>
           <div class="text-xs text-white/70">{{ STAGE_NAMES[bird.stage] }}</div>
           <div v-if="bird.stage !== 'egg' && !bird.isDead" class="text-[10px] text-amber-300 mt-0.5">
             {{ PERSONALITY_EMOJI?.[bird.personality] }} {{ PERSONALITY_NAMES[bird.personality] }}
